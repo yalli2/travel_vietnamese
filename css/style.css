@@ -362,3 +362,17 @@ textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px;min-heig
 .mobile-nav a{color:#fff;text-decoration:none;font-size:11px;text-align:center;opacity:.8}
 .mobile-nav a b{display:block;font-size:18px}
 @media (max-width:980px){.mobile-nav{display:flex}body{padding-bottom:58px}}
+
+/* travel notices */
+.notice{background:#fff8ec;border:1.5px solid #f1c27d;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.notice-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.notice-head b{font-size:16px;color:#8a4b08}
+.notice-head span{font-size:12px}
+.notice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.notice.compact .notice-grid{grid-template-columns:1fr}
+.notice-item{display:flex;gap:10px;background:#fff;border:1px solid #f3dfbd;border-radius:12px;padding:12px}
+.notice-item .ni{font-size:22px;flex:none}
+.notice-item b{font-size:14px}
+.notice-item p{margin:3px 0 4px;font-size:13.5px;line-height:1.5}
+.notice-item small{font-size:11.5px;color:var(--muted)}
+.notice-item small a{color:var(--sky)}

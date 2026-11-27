@@ -45,6 +45,12 @@ $('#voiceBtn').onclick = () => { const vs=L.voices; const i=(vs.findIndex(v=>v.c
 function setVoiceBtn(){ const v=L.voices.find(v=>v.code===Voice.accent)||L.voices[0]; $('#voiceBtn').innerHTML = v.label; if(L.voices.length<2) $('#voiceBtn').style.pointerEvents='none'; }
 $('#statusPill').onclick = () => { location.hash = '#/room'; };
 
+
+function noticeHtml(compact){
+  const N=L.notice; if(!N||!N.items||!N.items.length) return '';
+  return `<div class="notice ${compact?'compact':''}"><div class="notice-head"><b>⚠️ 여행 전 꼭 확인하세요</b><span class="muted">${esc(N.checked||'')} 기준 · 규정은 수시로 바뀌니 출발 전 공식 사이트에서 다시 확인하세요</span></div>
+    <div class="notice-grid">${N.items.map(it=>`<div class="notice-item"><span class="ni">${it.ico||'⚠️'}</span><div><b>${esc(it.title)}</b><p>${esc(it.ko)}</p>${(it.src||[]).length?`<small>출처: ${it.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</small>`:''}</div></div>`).join('')}</div></div>`;
+}
 /* ---------- HOME ---------- */
 function viewHome(app){
   const uids = allUids(); const myStamps = stampsOf(prof.uid);
@@ -71,6 +77,8 @@ function viewHome(app){
 
   <div class="sec-title"><h2>표식 가이드</h2><span class="es notranslate">${esc(L.ui.icons)}</span></div>
   <div class="markers">${Object.entries(MK).map(([k,m])=>`<div class="mk"><span class="mk-ico mk-${k}">${m.ico}</span><div><b>${m.ko}</b><small><span class="notranslate">${m.en}</span> · ${m.d}</small></div></div>`).join('')}</div>
+
+  ${L.notice?`<div class="sec-title"><h2>여행 주의사항</h2><span class="es notranslate">${esc(L.ui.noticeLabel||'')}</span></div>${noticeHtml(false)}`:''}
 
   <div class="sec-title"><h2>여정 지도</h2><span class="es notranslate">${esc(L.ui.map)}</span><span class="muted" style="margin-left:auto;font-size:13px">각 장면에서 활동 3개 이상 완료 → 여권 도장 🛂 (${myStamps.length}/${CH.length})</span></div>
   <div id="journey"></div>`;
@@ -138,6 +146,7 @@ function viewChapter(app, id, tab){
     return `<div class="stamp ${got?'got':''}" style="width:96px;--c:${p.color};--r:-10deg"><span class="e">${c.emoji}</span><span class="sn notranslate">${got?esc(L.ui.stamp):'0'+n+'/03'}</span></div><small class="muted">${got?'도장 획득!':'활동 3개 → 도장'}</small>`; });
   const main = $('#main'), side = $('#side');
   ({phr:tabPhrases, dialog:tabDialog, quiz:tabQuiz, poll:tabPoll, write:tabWrite, w:tabWidget, results:tabResults}[tab])(c, main, side);
+  if(L.notice && (c.id==='border'||c.id==='emergencies') && tab==='phr') main.insertAdjacentHTML('afterbegin', noticeHtml(true)+'<div style="height:14px"></div>');
 }
 
 /* phrases */

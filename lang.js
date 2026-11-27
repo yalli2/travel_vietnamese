@@ -37,6 +37,14 @@ const blocks=n=>['','một','hai','ba','bốn'][n]+' dãy nhà';
 window.LANG = {
   site:'travel_vietnamese', code:'vi', ko:'베트남어', en:'Vietnamese', ttsBase:'vi',
   voices:[{code:'vi-VN',label:'🇻🇳 베트남 발음',hello:'Xin chào!'}],
+  notice:{ checked:'2026-11-27', items:[
+    {ico:'🛂', title:'입국·비자', ko:'한국 여권 소지자는 입국일부터 최대 45일까지 무비자로 머물 수 있어요(2025년 3월 15일~2028년 3월 14일 적용). 더 오래 머물려면 출입국관리국 공식 포털에서 전자비자(e-visa)를 받으면 최대 90일, 단수 25달러·복수 50달러이고 처리에 보통 3~5영업일이 걸려요.', src:[['VnExpress(무비자 연장)','https://e.vnexpress.net/news/travel/visa/vietnam-extends-visa-waiver-for-citizens-of-12-countries-until-2028-4858311.html'],['베트남 정부 포털(전자비자)','https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm'],['Vietnam Briefing 전자비자 안내','https://www.vietnam-briefing.com/news/vietnam-visa-application.html']]},
+    {ico:'📝', title:'사전입국신고(PAI)', ko:'베트남 출입국관리국의 사전입국정보 시스템(PAI)이 2026년 4월 15일 떤선녓 공항에서 시작돼 노이바이·다낭·나트랑·푸꾸옥 등 주요 공항으로 넓어졌어요. 도착 3일 전부터(또는 도착 후 QR로) prearrival.immigration.gov.vn에서 작성하고 받은 QR을 심사 때 보여 주면 대기가 줄어요. 가짜 사이트에 주의하세요.', src:[['베트남 공안부','https://en.mps.gov.vn/article/immigration-department-launches-pre-arrival-information-system-1778670404'],['주베트남 싱가포르 대사관 안내','https://hanoi.mfa.gov.sg/mission-updates/pre-arrival-declaration-for-foreign-travellers-entering-vietnam/']]},
+    {ico:'💵', title:'지폐 헷갈림 주의', ko:'베트남에는 동전이 없고 지폐는 1만~50만 동이에요. 2만 동과 50만 동이 둘 다 푸른빛이라 잘못 내기 쉬우니 0의 개수를 꼭 세세요. 큰 금액은 뒤의 0 세 개를 빼고 계산하면 편해요.', src:[['베트남 관광청(Vietnam Travel)','https://vietnam.travel/things-to-do/currency-and-payments-vietnam']]},
+    {ico:'📱', title:'QR·카드 결제', ko:'2026년 4월 23일부터 한국 은행·간편결제 앱 일부로 가게의 VietQR Global 코드를 스캔해 원화로 결제할 수 있어요(하나은행·BIDV·GLN 연계). 앱마다 지원 여부가 다르니 미리 확인하세요. 호텔·식당은 비자 등 카드를 대부분 받지만, 노점은 현금이 기본이에요.', src:[['베트남 관광청(한국어)','https://vietnam.travel/kr/node/1831'],['Tuoi Tre News(2026.4.24)','https://news.tuoitre.vn/skorean-tourists-can-now-pay-via-qr-codes-across-vietnam-103260424144345329.htm'],['베트남 관광청 결제 안내','https://vietnam.travel/things-to-do/currency-and-payments-vietnam']]},
+    {ico:'📶', title:'유심·eSIM', ko:'현지 유심을 살 때는 여권을 보여 주고 본인 등록을 해야 개통돼요. Viettel 등 통신사와 해외 업체의 eSIM은 매장 방문 없이 앱으로 바로 설치할 수 있어요.', src:[['Lonely Planet(2026.4)','https://www.lonelyplanet.com/articles/get-connected-vietnam']]},
+    {ico:'📞', title:'긴급 연락처', ko:'경찰 113, 화재 114, 구급차 115(베트남어 위주). 외국인 진료가 되는 국제병원 번호를 미리 저장해 두세요. 외교부 영사콜센터 +82-2-3210-0404(24시간).', src:[['뉴질랜드 외교부 베트남 긴급번호','https://mfat.govt.nz/en/countries-and-regions/asia/viet-nam/new-zealand-embassy/essential-numbers'],['외교부 해외안전여행','https://www.0404.go.kr']]}
+  ]},
   ui:{ name:'Hộ chiếu', accentName:'Đi thôi!', heroFromTo:'노이바이 공항에서 길거리 쌀국수집까지',
     parts:['Trước chuyến đi','Kiến thức cơ bản','Trên đường đi','Giao lưu','Du lịch an toàn','Ăn thôi!'],
     icons:'Biểu tượng trong bài', map:'Bản đồ hành trình', vocab:'Từ vựng', wall:'Bức tường của lớp', myPassport:'Hộ chiếu của tôi',
